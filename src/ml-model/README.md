@@ -1,0 +1,6 @@
+- Collect hand landmark dataset for each mudra (images + labels) or record video frames.
+- Preprocess: detect hand bbox or landmarks (MediaPipe Hands recommended), normalize scale.
+- Train model: MobileNetV2 or tiny CNN on images or small MLP on landmarks.
+- Export to TFLite for mobile inference (tf.lite for Android/iOS) OR to ONNX + convert to CoreML for iOS.
+- Place model files under ml-model/ (e.g., model.tflite) and write a native wrapper to run inference (or use server mode).
+- Example: to use server mode, host model with TensorFlow on server and call /api/predict with base64 images.
